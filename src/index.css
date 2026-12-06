@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', 'Arial Black', ui-sans-serif, sans-serif;
+
+  --color-ink-950: #0b0c0f;
+  --color-ink-900: #111318;
+  --color-ink-850: #14161b;
+  --color-ink-800: #1b1e25;
+  --color-line: #23262e;
+  --color-line-strong: #3a3f4a;
+  --color-fog-100: #f3f4f1;
+  --color-fog-300: #c9ccd3;
+  --color-fog-500: #9ba0ab;
+
+  --color-volt: #d4ff3a;
+  --color-volt-soft: #ecff9e;
+  --color-volt-deep: #1a1f0c;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-fog-100 antialiased;
+  }
+  ::selection {
+    @apply bg-volt text-ink-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-volt;
+  }
+}
+
+@utility font-condensed {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+}
+
+@utility text-balance-pretty {
+  text-wrap: pretty;
+}
+
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
